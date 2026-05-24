@@ -1,0 +1,15 @@
+{
+  "name": "cf-hotmail-viewer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest",
+    "dev": "wrangler pages dev public",
+    "deploy": "wrangler pages deploy public"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260524.0",
+    "vitest": "^3.2.0",
+    "wrangler": "^4.18.0"
+  }
+}

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MLYF Outlook/Hot Mail Viewer</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1><span>MLYF</span> Outlook/Hot Mail Viewer</h1>
+      <p>Microsoft Graph · Outlook REST</p>
+    </header>
+
+    <section class="card input-card" aria-labelledby="account-title">
+      <div class="card-head">
+        <h2 id="account-title" class="card-title">账号卡密</h2>
+        <button id="clearInputBtn" class="btn btn-ghost btn-sm" type="button">清空</button>
+      </div>
+      <textarea id="accountInput" spellcheck="false" placeholder="邮箱|密码|refreshToken|clientId"></textarea>
+      <div class="hint">支持 <code>邮箱|密码|refreshToken|clientId</code> 或 <code>邮箱----密码----clientId----refreshToken</code></div>
+      <div class="toolbar">
+        <label for="countInput">数量</label>
+        <input id="countInput" type="number" min="1" max="50" value="20">
+        <label class="check">
+          <input id="inboxToggle" type="checkbox" checked>
+          <span>收件箱</span>
+        </label>
+        <label class="check">
+          <input id="junkToggle" type="checkbox" checked>
+          <span>垃圾邮件</span>
+        </label>
+        <button id="loadBtn" class="btn btn-primary" type="button">读取邮件</button>
+        <span id="statusText" class="status-text"></span>
+      </div>
+    </section>
+
+    <section id="latestCodePanel" class="card latest-code-panel" hidden>
+      <div class="card-head">
+        <h2 class="card-title">最新验证码邮件</h2>
+      </div>
+      <div id="latestCodeContent"></div>
+    </section>
+
+    <section id="resultPanel" class="card" hidden>
+      <div class="card-head">
+        <div class="title-row">
+          <h2 class="card-title">收件箱</h2>
+          <span id="countBadge" class="badge">0</span>
+          <span id="transportBadge" class="badge badge-muted"></span>
+        </div>
+        <button id="refreshBtn" class="btn btn-ghost btn-sm" type="button">刷新</button>
+      </div>
+      <div id="mailList" class="mail-list">
+        <div class="empty">暂无邮件</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title">日志</h2>
+        <button id="clearLogBtn" class="btn btn-ghost btn-sm" type="button">清空</button>
+      </div>
+      <div id="logBox" class="log-box" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

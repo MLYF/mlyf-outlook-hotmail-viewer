@@ -1,0 +1,4 @@
+node_modules/
+.wrangler/
+dev-server*.log
+npm-debug.log*
